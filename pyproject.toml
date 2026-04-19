@@ -1,0 +1,54 @@
+[build-system]
+requires = [
+    "setuptools>=42",
+    "wheel",
+]
+
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ML_Helpers"
+version = "1.0.12"
+description = "Machine Learning Helper Codes"
+authors = [
+    {name="Tausight Machine Learning Team", email="ml@tausight.com"}
+]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent"
+]
+dependencies = [
+    "tensorflow==2.14",
+    "tensorflow-model-optimization==0.8.0",
+    "tensorflow-text==2.14",
+    "tensorflow_addons",
+    "tensorflow-hub",
+    "scipy",
+    "pandas",
+    "numpy",
+    "scikit-learn==1.2.2",
+    "gensim",
+    "nltk",
+    "mlflow",
+    "wordninja",
+    "autocorrect",
+    "pyonmttok",
+    "dask",
+    "pydot"
+]
+
+urls = {"Bug Tracker" = "https://github.com/tausight/ML_Helpers/issues"}
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.txt", "*.json", "*.pickle"]
+assets = ["*.txt", "*.json", "*.pickle"]

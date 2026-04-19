@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - directory: "/"
+    package-ecosystem: "pip"
+    reviewers:
+      - "tausight/ml"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 0
+  - directory: "/"
+    package-ecosystem: "github-actions"
+    reviewers:
+      - "tausight/ml"
+    schedule:
+      interval: "daily"

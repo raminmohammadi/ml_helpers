@@ -1,0 +1,17 @@
+tensorflow==2.14
+tensorflow-model-optimization==0.8.0
+tensorflow-text==2.14
+tensorflow_addons
+tensorflow-hub
+scipy
+pandas
+numpy
+scikit-learn==1.2.2
+gensim
+nltk
+mlflow
+wordninja
+autocorrect
+pyonmttok
+dask
+pydot

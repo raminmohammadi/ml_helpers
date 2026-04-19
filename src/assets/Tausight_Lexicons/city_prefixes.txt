@@ -1,0 +1,7 @@
+north
+east
+west
+south
+new
+lake
+port

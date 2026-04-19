@@ -1,0 +1,42 @@
+Mayo Clinic
+MC
+Cleveland Clinic
+CC
+Johns Hopkins Hospital
+JHH
+Massachusetts General Hospital
+MGH
+UCLA Medical Center
+UCLA
+Cedars-Sinai Medical Center
+CSMC
+NewYork-Presbyterian Hospital
+NYP
+Mount Sinai Hospital
+MSH
+Duke University Hospital
+DUH
+Houston Methodist Hospital
+HMH
+Northwestern Memorial Hospital
+NMH
+NYU Langone Health
+NYULH
+Stanford Health Care
+SHC
+University of Michigan Hospitals and Health Centers
+UMHHC
+Hospital of the University of Pennsylvania
+HUP
+Brigham and Women's Hospital
+BWH
+Keck Hospital of USC
+KHUSC
+UCSF Medical Center
+UCSF
+Barnes-Jewish Hospital
+BJH
+Vanderbilt University Medical Center
+VUMC
+laurance general hospital
+lgh

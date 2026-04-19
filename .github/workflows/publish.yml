@@ -1,0 +1,109 @@
+name: "Publish Dispatch"
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "semantic version of ML Helpers. Default = bump patch."
+        required: false
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+  
+jobs:
+  publish:
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.TAUGITHUBMGMT_ACTIONS_TOKEN }}
+
+      - name: Get Version
+        id: get_version
+        run: |
+          set -x
+          if [ ${{ inputs.version }} != "" ]; then
+            echo "version=${{ inputs.version }}" >> $GITHUB_OUTPUT
+          else
+            VERSION=$(./.github/bin/get_version.sh)
+            IFS='.' read -r MAJOR MINOR PATCH <<< "$VERSION"
+            PATCH=$((PATCH + 1))
+            NEW_VERSION="$MAJOR.$MINOR.$PATCH"
+            echo "version=$NEW_VERSION" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Debug Get Version
+        run: |
+          echo ${{ steps.get_version.outputs.version }}
+          
+      - name: Bump Version in Build Scripts
+        run: ${{ github.workspace }}/.github/bin/bump_version.sh ${{ steps.get_version.outputs.version }}
+      - name: Checkout Tools
+        uses: actions/checkout@v4
+        with:
+          path: ${{ github.workspace }}/.github/actions/tooling-cicd
+          persist-credentials: false
+          repository: tausight/tooling-cicd
+          token: ${{ secrets.TAUGITHUBMGMT_ACTIONS_TOKEN }}
+
+      - name: Initialize Tools
+        uses: ./.github/actions/tooling-cicd/actions/init-tooling
+      
+      - name: Set Up Google Cloud
+        uses: ./.github/actions/tooling-cicd/actions/setup-gcloud
+        id: setup_gcloud
+        with:
+          service_account: ${{ secrets.SERVICE_ACCOUNT_EMAIL }}
+          workload_identity_provider: ${{ secrets.WORKLOAD_ID_PROVIDER }}
+    
+      - name: Build (and Deploy if on main or a tag) Package
+        env:
+          GH_TOKEN: ${{ secrets.TAUGITHUBMGMT_ACTIONS_TOKEN }}
+        run: ${{ github.workspace}}/build_and_deploy.sh ${{ steps.get_version.outputs.version }}
+      - id: current
+        name: Get Current Timestamp for Slack
+        run: echo "datetime=$(date +%s)" >> $GITHUB_OUTPUT
+
+      - id: slack
+        if: ${{ github.workflow }} == "Publish"
+        uses: slackapi/slack-github-action@v1.27.0
+        with:
+          # See https://api.slack.com/reference/messaging/attachments for more example
+          channel-id: 'C07K7LG4WDA' #ml-alerting
+          #channel-id: 'CUG0MCYV7' #notifications-test - use this for debugging to not spam :-)
+          # Slack forces you to have a top level text item even if you do not need it.
+          payload: |
+            {
+              "text": "  ",
+              "attachments": 
+              [
+                  {
+                      "mrkdwn_in": ["text"],
+                      "color": "#36a64f",
+                      "pretext": "New ML Helpers Build",
+                      "title": "Version: ${{ steps.get_version.outputs.version }}",
+                      "title_link": "https://console.cloud.google.com/artifacts/python/tausight-terraform/us/tau-ml/ML-Helpers?project=tausight-terraform",
+                      "text": "",
+                      "fields": 
+                      [
+                          {
+                              "title": "Release Notes",
+                              "value": "${{ github.server_url }}/${{ github.repository }}/releases/tag/v${{ steps.get_version.outputs.version }}",
+                              "short": false
+                          }
+                      ],
+                      "ts": ${{ steps.current.outputs.datetime }}
+                  }
+              ]
+            }
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN_ML_ALERTS }}
+      

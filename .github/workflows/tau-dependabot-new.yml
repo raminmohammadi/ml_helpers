@@ -1,0 +1,51 @@
+
+on:
+  schedule:
+    - cron: 0 12 * * *  # Every Day at 8 AM ET
+  workflow_dispatch:
+name: Dependabot Last 24 Hrs - Slack
+jobs:
+  dependabot:
+    env:
+      # Use https://app.slack.com -> sign in -> navigate to your channel
+      #  last folder in url is the channel id
+      # /invite Github Actions app to the channel.
+      
+      # Additionally, these SLACK_CHANNEL options are here for your convenience.  
+      # Uncomment the one you wish to use, or again, use the above instructions to use a different one.
+
+      SLACK_CHANNEL: 'C03PZGF4D7C' #ml
+      TAUGITHUBMGMT_ACTIONS_TOKEN: ${{ secrets.TAUGITHUBMGMT_ACTIONS_TOKEN }}
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+    - name: Check For Dependabot Fresh Issues
+      id: dependabot
+      run: |
+        echo "fresh_alerts=$(python ./.github/bin/get_recent_dependabot_alerts.py \
+          --repo ${{ github.repository}} | tr '[:upper:]' '[:lower:]')" >> $GITHUB_OUTPUT
+        if [ $? -ne 0 ]; then exit 1; fi
+    - id: slack_red
+      if: steps.dependabot.outputs.fresh_alerts == 'true'
+      uses: slackapi/slack-github-action@v1.27.0
+      with:
+        # See https://api.slack.com/reference/messaging/attachments for more example
+        channel-id: ${{ env.SLACK_CHANNEL }}
+        # Slack forces you to have a top level text item if even if you do not need it.
+        payload: |
+          {
+            "text": " ",
+            "attachments": 
+            [
+                {
+                    "mrkdwn_in": ["text"],
+                    "color": "#ff0000",
+                    "title": "${{ github.repository }} - New Critical and/or High Dependabot Alerts in the last 24 Hours!",
+                    "title_link": "https://github.com/${{ github.repository}}/security/dependabot?q=is%3Aopen+severity%3Acritical%2Chigh+sort%3Aseverity"
+                }
+            ]
+          }
+      env:
+        SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN_GITHUB_ACTIONS }}
+   

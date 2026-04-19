@@ -1,0 +1,193 @@
+afghan
+albanian
+algerian
+andorran
+angolan
+antiguan or barbudan
+argentine
+armenian
+australian
+austrian
+azerbaijani
+bahamian
+bahraini
+bangladeshi
+barbadian
+belarusian
+belgian
+belizean
+beninese
+bhutanese
+bolivian
+bosnian or herzegovinian
+botswanan
+brazilian
+bruneian
+bulgarian
+burkinabe
+burundian
+cabo verdean
+cambodian
+cameroonian
+canadian
+central african
+chadian
+chilean
+chinese
+colombian
+comoran
+congolese (congo)
+congolese (drc)
+costa rican
+croatian
+cuban
+cypriot
+czech
+danish
+djiboutian
+dominican
+dominican (dominican republic)
+dutch
+east timorese
+ecuadorean
+egyptian
+emirati
+equatoguinean
+eritrean
+estonian
+eswatini
+ethiopian
+fijian
+finnish
+french
+gabonese
+gambian
+georgian
+german
+ghanaian
+greek
+grenadian
+guatemalan
+guinean
+guinea-bissauan
+guyanese
+haitian
+honduran
+hungarian
+icelandic
+indian
+indonesian
+iranian
+iraqi
+irish
+israeli
+italian
+ivorian
+jamaican
+japanese
+jordanian
+kazakh
+kenyan
+kiribati
+kuwaiti
+kyrgyz
+lao
+latvian
+lebanese
+lesotho
+liberian
+libyan
+liechtenstein
+lithuanian
+luxembourg
+macedonian
+malagasy
+malawian
+malaysian
+maldivian
+malian
+maltese
+marshallese
+mauritanian
+mauritian
+mexican
+micronesian
+moldovan
+monacan
+mongolian
+montenegrin
+moroccan
+mozambican
+myanmar
+namibian
+nauruan
+nepalese
+new zealander
+nicaraguan
+nigerien
+nigerian
+north korean
+norwegian
+omani
+pakistani
+palauan
+palestinian
+panamanian
+papua new guinean
+paraguayan
+peruvian
+philippine
+polish
+portuguese
+qatari
+romanian
+russian
+rwandan
+saint kitts and nevis
+saint lucian
+saint vincentian
+samoan
+san marinese
+sao tomean
+saudi
+senegalese
+serbian
+seychellois
+sierra leonean
+singaporean
+slovak
+slovenian
+solomon islander
+somali
+south african
+south korean
+south sudanese
+spanish
+sri lankan
+sudanese
+surinamese
+swazi
+swedish
+swiss
+syrian
+taiwanese
+tajik
+tanzanian
+thai
+togolese
+tongan
+trinidadian or tobagonian
+tunisian
+turkish
+turkmen
+tuvaluan
+ugandan
+ukrainian
+uruguayan
+uzbek
+vanuatuan
+venezuelan
+vietnamese
+yemeni
+zambian
+zimbabwean
