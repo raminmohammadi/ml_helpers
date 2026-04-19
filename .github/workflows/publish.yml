@@ -21,7 +21,7 @@ jobs:
     
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
           token: ${{ secrets.TAUGITHUBMGMT_ACTIONS_TOKEN }}
@@ -47,7 +47,7 @@ jobs:
       - name: Bump Version in Build Scripts
         run: ${{ github.workspace }}/.github/bin/bump_version.sh ${{ steps.get_version.outputs.version }}
       - name: Checkout Tools
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           path: ${{ github.workspace }}/.github/actions/tooling-cicd
           persist-credentials: false
