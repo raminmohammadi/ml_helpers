@@ -32,7 +32,7 @@ jobs:
         echo "WORKFLOW_GREEN=#36a64f" >> $GITHUB_ENV
     - id: slack_red
       if: steps.dependabot.outputs.issues == 'true'
-      uses: slackapi/slack-github-action@v1.27.0
+      uses: slackapi/slack-github-action@v3.0.2
       with:
         # See https://api.slack.com/reference/messaging/attachments for more example
         channel-id: ${{ env.SLACK_CHANNEL }}
@@ -54,7 +54,7 @@ jobs:
         SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN_GITHUB_ACTIONS }}
     - id: slack_green
       if: steps.dependabot.outputs.issues == ''
-      uses: slackapi/slack-github-action@v1.27.0
+      uses: slackapi/slack-github-action@v3.0.2
       with:
         # See https://api.slack.com/reference/messaging/attachments for more example
         channel-id: ${{ env.SLACK_CHANNEL }}
