@@ -74,7 +74,7 @@ jobs:
 
       - id: slack
         if: ${{ github.workflow }} == "Publish"
-        uses: slackapi/slack-github-action@v1.27.0
+        uses: slackapi/slack-github-action@v3.0.3
         with:
           # See https://api.slack.com/reference/messaging/attachments for more example
           channel-id: 'C07K7LG4WDA' #ml-alerting
