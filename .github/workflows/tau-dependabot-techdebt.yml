@@ -1,7 +1,7 @@
 
 on:
-  schedule:
-    - cron: 0 12 * * 1  # 12 noon UTC is 8 AM ET
+#  schedule:
+ #   - cron: 0 12 * * 1  # 12 noon UTC is 8 AM ET
   workflow_dispatch:
 name: Dependabot Tech Debt - Slack
 jobs:
