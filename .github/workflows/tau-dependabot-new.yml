@@ -28,7 +28,7 @@ jobs:
         if [ $? -ne 0 ]; then exit 1; fi
     - id: slack_red
       if: steps.dependabot.outputs.fresh_alerts == 'true'
-      uses: slackapi/slack-github-action@v1.27.0
+      uses: slackapi/slack-github-action@v4.0.0
       with:
         # See https://api.slack.com/reference/messaging/attachments for more example
         channel-id: ${{ env.SLACK_CHANNEL }}
